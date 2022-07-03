@@ -14,6 +14,20 @@ The original goals for this system where to
 
 From the beginning the concept for this new system was to be something the Scouts could use from their devices to make sales.  Rather than create individual mobile device apps the PWA format was chosen. The other design goal was that this be a static web app so that all the dynamic functionality happens in the browser.  This eliminates the need to have a server backend to dynamically generate the pages.
 
+Main categories of functionality:
+* User
+  * Order Entry
+  * User Summary/Standings
+  * Mulch Spreading Status
+  * Order Area Saturation (TODO)
+* Admin Functionality
+  * Adjust order for any user
+  * Enter new orders for a user
+  * Reset Fundraiser for a new year (TODO)
+  * Change Fundraiser Variables (TODO)
+  * Delivery user time tracking
+  * Allocation adjustment
+
 ## Why Rust
 Having done web development for many years I have come to swear by Typescript for large complexity projects.  Originally the first iteration was built using Gatsby however while Gatsby supported Typescript it did not easily support the type safety compilation and so maintenance was problematic and in general the system was fragile as any medium complexity javascript project often is.  There was also an expectation that it was easier for contributors to pickup javascript/typescript.  This turned out to not be true either.  To that end the 2nd version of this project was switched to the [Yew Rust Framework](https://yew.rs/).  This increased performance for app compilation, performance in the client, true type validation, easier bug fixes and feature additions.  The tradeoff is as the app gained functionality load time while not as of yet problematic did increase.  At some point when this does get to be problematic then splitting up the app into different WASM modules will solve this issue.
 
