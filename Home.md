@@ -35,10 +35,3 @@ The functionality of the Lambda is to convert the GraphQL request into actionabl
 ## Database Backend
 [CockroachDB](https://www.cockroachlabs.com/) is a cloud based database solution.  They have provided a PostgreSQL compatible interface so that it works well with any PostgreSQL driver available.  While DynamoDB provided some great functionality ultimately our application would benefit better from the SQL based database.  This also allows us to avoid vendor lock-in with AWS Dynamo.  There are other cloud based providers that have SQL based cloud DB access. If there is a need in the future to switch databases again, because we are using GraphQL as our interface, it should be trivial to switch to an alternative SQL DB.
 
-
-# Components
-* Static website served from Amplify and pulled upon change from push to master of this repo
-* Authentication will use JWT served up via the Cognito service which will also help keep unauthorized users from calling the API Gateway.
-* AWS Lambda will be where the backend logic will live.  These will be Python3.8+ based code.
-* The data will be stored in DynamoDB/Google Sheets 
-
