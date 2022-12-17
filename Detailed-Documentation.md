@@ -16,9 +16,6 @@ CREATE TABLE mulch_delivery_timecards (uid STRING, delivery_id INT, last_modifie
 CREATE TABLE fundraiser_config (kind STRING, description STRING, last_modified_time TIMESTAMP, is_locked BOOL, products JSONB, neighborhoods JSONB, mulch_delivery_configs JSONB,  finalization_data JSONB);
 ```
 ```
-CREATE TABLE archived_mulch_orders (order_id UUID PRIMARY KEY DEFAULT gen_random_uuid(), order_owner_id STRING, cash_amount_collected DECIMAL(13, 4), check_amount_collected DECIMAL(13, 4), check_numbers STRING,  amount_from_donations DECIMAL(13, 4), amount_from_purchases DECIMAL(13, 4), will_collect_money_later BOOL, total_amount_collected DECIMAL(13,4), special_instructions STRING, is_verified BOOL, last_modified_time TIMESTAMP, purchases JSONB, delivery_id INT, customer_addr1 STRING, customer_addr2 STRING, customer_email STRING, customer_neighborhood STRING, customer_phone STRING, customer_name STRING,  year_ordered DATE);
-```
-```
 CREATE TABLE users (id STRING, group_id STRING, name STRING);
 ```
 ```
