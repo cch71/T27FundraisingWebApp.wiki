@@ -22,3 +22,34 @@ CREATE TABLE users (id STRING, group_id STRING, name STRING);
 CREATE TABLE allocation_summary (uid STRING,  bags_sold INT, bags_spread DECIMAL(13,4), delivery_minutes DECIMAL(13,4), total_donations DECIMAL(13,4), allocation_from_bags_sold DECIMAL(13,4), allocation_from_bags_spread DECIMAL(13,4), allocation_from_delivery DECIMAL(13,4), allocation_total DECIMAL(13,4));
 ```
 
+~~~mermaid
+C4Context
+title T27 Fundraising Web System
+
+Person(seller, "Seller", "Fundraiser Seller")
+Person(admin, "Admin", "Fundraising Admin")
+
+System_Boundary(web, "Web") {
+  System(webClient, "Web Client (PWA)")
+}
+
+System_Boundary(b2, "Serverless Cloud") {
+  System(awsAmplify, "AWS Amplify", "Web Client Server")
+  System(awsApiGw, "AWS API Gateway")
+  System(awsLambda, "AWS Lambda")
+  System_Ext(keycloak, "phaseTwo (KeyCloak)", "Authentication and IAM")
+  SystemDb_Ext(db, "CockroachDB (Postgresql)")
+}
+
+
+Rel(awsAmplify, webClient, "Publishes")
+BiRel(awsLambda, awsApiGw, "Calls")
+BiRel(awsApiGw, webClient, "Uses")
+
+BiRel(admin, webClient, "Uses")
+BiRel(seller, webClient, "Uses")
+BiRel(webClient, keycloak, "Authenticates")
+BiRel(awsLambda, db, "SQL")
+BiRel(awsApiGw, keycloak, "Verifies")
+
+~~~
