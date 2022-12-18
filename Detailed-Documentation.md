@@ -16,7 +16,7 @@ CREATE TABLE mulch_delivery_timecards (uid STRING, delivery_id INT, last_modifie
 CREATE TABLE fundraiser_config (kind STRING, description STRING, last_modified_time TIMESTAMP, is_locked BOOL, products JSONB, neighborhoods JSONB, mulch_delivery_configs JSONB,  finalization_data JSONB);
 ```
 ```
-CREATE TABLE users (id STRING, group_id STRING, name STRING, can_login BOOL);
+CREATE TABLE users (id STRING, group_id STRING, name STRING, needs_password BOOL);
 ```
 ```
 CREATE TABLE allocation_summary (uid STRING,  bags_sold INT, bags_spread DECIMAL(13,4), delivery_minutes DECIMAL(13,4), total_donations DECIMAL(13,4), allocation_from_bags_sold DECIMAL(13,4), allocation_from_bags_spread DECIMAL(13,4), allocation_from_delivery DECIMAL(13,4), allocation_total DECIMAL(13,4));
