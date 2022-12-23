@@ -16,6 +16,9 @@ CREATE TABLE mulch_delivery_timecards (uid STRING, delivery_id INT, last_modifie
 CREATE TABLE fundraiser_config (kind STRING, description STRING, last_modified_time TIMESTAMP, is_locked BOOL, products JSONB, neighborhoods JSONB, mulch_delivery_configs JSONB,  finalization_data JSONB);
 ```
 ```
+CREATE TABLE neighborhoods (name STRING, zipcode INTEGER, city STRING, dist_pt STRING);
+```
+```
 CREATE TABLE users (id STRING, group_id STRING, name STRING, has_auth_creds BOOL);
 ```
 ```
